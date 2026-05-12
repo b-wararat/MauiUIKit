@@ -1,0 +1,246 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             BackgroundColor="White"
+             x:Class="MauiUIKit.Views.MainPage">
+
+        <ScrollView>
+                <VerticalStackLayout>
+                        <!-- Popup Demo -->
+                        <Border Stroke="LightGray"
+                                StrokeThickness="1"
+                                Padding="10"
+                                StrokeShape="RoundRectangle 20"
+                                Margin="10">
+                                <VerticalStackLayout Spacing="25"
+                                                     Padding="30"
+                                                     VerticalOptions="Start">
+                                        <Label Text="Popup Demo"
+                                               SemanticProperties.HeadingLevel="Level1"
+                                               FontSize="32"
+                                               HorizontalOptions="Center"/>
+
+                                        <Button Text="Show Info Popup"
+                                                SemanticProperties.Hint="Shows an info popup"
+                                                TextColor="White"
+                                                BackgroundColor="#FF4456FF"
+                                                Clicked="OnShowInfoPopupClicked"/>
+                                        <Button Text="Show Warning Popup"
+                                                SemanticProperties.Hint="Shows a warning popup"
+                                                BackgroundColor="#FFFFD900"
+                                                TextColor="Black"
+                                                Clicked="OnShowWarningPopupClicked"/>
+                                        <Button Text="Show Error Popup"
+                                                SemanticProperties.Hint="Shows an error popup"
+                                                BackgroundColor="#FFFF0000"
+                                                TextColor="White"
+                                                Clicked="OnShowErrorPopupClicked"/>
+                                        <Button Text="Show Confirmation Popup"
+                                                SemanticProperties.Hint="Shows a confirmation popup"
+                                                BackgroundColor="#FF0051FF"
+                                                TextColor="White"
+                                                Clicked="OnShowConfirmationPopupClicked"/>
+                                        <Button Text="Show Success Popup"
+                                                SemanticProperties.Hint="Shows a success popup"
+                                                BackgroundColor="Green"
+                                                TextColor="White"
+                                                Clicked="OnShowSuccessPopupClicked"/>
+                                </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Page Demo -->
+                        <Border Stroke="LightGray"
+                                StrokeThickness="1"
+                                Padding="10"
+                                Margin="10">
+                                <VerticalStackLayout Spacing="25"
+                                                     Padding="30"
+                                                     VerticalOptions="Start">
+                                        <Label Text="Page Demo"
+                                               SemanticProperties.HeadingLevel="Level1"
+                                               FontSize="32"
+                                               HorizontalOptions="Center"/>
+
+                                        <Button Text="NoInternet"
+                                                SemanticProperties.Hint="Shows a page NoInternet"
+                                                BackgroundColor="Black"
+                                                TextColor="White"
+                                                Clicked="OnShowPageNoInternetClicked"/>
+                                        <Button Text="Unauthorized"
+                                                SemanticProperties.Hint="Shows a page Unauthorized"
+                                                BackgroundColor="Black"
+                                                TextColor="White"
+                                                Clicked="OnShowPageUnauthorizedClicked"/>
+                                        <Button Text="InternalServerError"
+                                                SemanticProperties.Hint="Shows a page InternalServerError"
+                                                BackgroundColor="Black"
+                                                TextColor="White"
+                                                Clicked="OnShowPageServerErrorClicked"/>
+                                        <Button Text="Force Update"
+                                                SemanticProperties.Hint="Shows a page Force Update"
+                                                BackgroundColor="Black"
+                                                TextColor="White"
+                                                Clicked="OnShowPageForceUpdateClicked"/>
+
+                                        <Button Text="Scan QR Code"
+                                                SemanticProperties.Hint="Shows a page Scan QR Code"
+                                                BackgroundColor="Black"
+                                                TextColor="White"
+                                                Clicked="OnShowPageScanQRCodeClicked"/>
+                                </VerticalStackLayout>
+                        </Border>
+                        
+                        <!-- UI Components -->
+                        <Border Stroke="LightGray"
+                                StrokeThickness="1"
+                                Padding="10"
+                                Margin="10">
+                                <VerticalStackLayout Spacing="15"
+                                                     Padding="30"
+                                                     VerticalOptions="Start">
+                                        <Label Text="UI Components"
+                                               SemanticProperties.HeadingLevel="Level1"
+                                               FontSize="32"
+                                               HorizontalOptions="Center"/>
+
+                                        <Button Text="Button"
+                                                BackgroundColor="#FF00A01B"
+                                                TextColor="White"/>
+
+                                        <!-- TEXT FIELD WITH ICON -->
+                                        <Label Text="TEXT FIELD WITH ICON"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="#888888"
+                                               CharacterSpacing="1.5"/>
+                                        <Border BackgroundColor="#F5F5F5"
+                                                HeightRequest="52"
+                                                Padding="12,0"
+                                                StrokeShape="RoundRectangle 12"
+                                                Stroke="Transparent">
+                                                <Grid ColumnDefinitions="Auto,*">
+                                                        <Image Grid.Column="0"
+                                                               Source="user.png"
+                                                               WidthRequest="16"
+                                                               HeightRequest="16"
+                                                               VerticalOptions="Center"
+                                                               Margin="0,0,8,0"/>
+                                                        <Entry Grid.Column="1"
+                                                               x:Name="UsernameEntry"
+                                                               Placeholder="username"
+                                                               PlaceholderColor="#BBBBBB"
+                                                               TextColor="#1A1A1A"
+                                                               BackgroundColor="Transparent"
+                                                               VerticalOptions="Center"/>
+                                                </Grid>
+                                        </Border>
+
+                                        <!-- PASSWORD WITH ICON -->
+                                        <Label Text="PASSWORD WITH ICON"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="#888888"
+                                               CharacterSpacing="1.5"
+                                               Margin="0,8,0,0"/>
+                                        <Border BackgroundColor="#F5F5F5"
+                                                HeightRequest="52"
+                                                Padding="12,0"
+                                                StrokeShape="RoundRectangle 12"
+                                                Stroke="Transparent">
+                                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                                        <Image Grid.Column="0"
+                                                               Source="locked.png"
+                                                               WidthRequest="16"
+                                                               HeightRequest="16"
+                                                               VerticalOptions="Center"
+                                                               Margin="0,0,8,0"/>
+                                                        <Entry Grid.Column="1"
+                                                               x:Name="PasswordEntry"
+                                                               Placeholder="รหัสผ่าน"
+                                                               PlaceholderColor="#BBBBBB"
+                                                               TextColor="#1A1A1A"
+                                                               BackgroundColor="Transparent"
+                                                               IsPassword="True"
+                                                               VerticalOptions="Center"/>
+                                                        <ImageButton Grid.Column="2"
+                                                                     Source="hide.png"
+                                                                     BackgroundColor="Transparent"
+                                                                     WidthRequest="5"
+                                                                     HeightRequest="5"
+                                                                     Padding="10"
+                                                                     VerticalOptions="Center"
+                                                                     HorizontalOptions="End"
+                                                                     Clicked="OnTogglePasswordVisibility"/>
+                                                </Grid>
+                                        </Border>
+
+                                        <!--Signature Draw -->
+                                        <Button Text="เซ็นชื่อ"
+                                                BackgroundColor="#FF3C4FFF"
+                                                TextColor="White"
+                                                Clicked="OnOpenSignatureClicked"/>
+                                        <!-- แสดงลายเซ็น -->
+                                        <Border x:Name="SignaturePreviewFrame"
+                                                IsVisible="False"
+                                                Style="{StaticResource InputBorderStyle}"
+                                                HeightRequest="200"
+                                                Padding="10">
+                                                <VerticalStackLayout Spacing="10">
+                                                        <Label Text="✓ ลายเซ็นของคุณ"
+                                                               FontAttributes="Bold"
+                                                               FontSize="16"/>
+                                                        <Image x:Name="SignaturePreviewImage"
+                                                               HeightRequest="120"
+                                                               Aspect="AspectFit"/>
+                                                </VerticalStackLayout>
+                                        </Border>
+
+                                        <!-- Photo Viewer -->
+                                        <Button Text="ดูรูปภาพ"
+                                                BackgroundColor="#FFCA6C00"
+                                                TextColor="White"
+                                                Clicked="OnOpenPhotoViewerClicked"/>
+
+                                        <!--Radio button 2 options -->
+                                        <HorizontalStackLayout Spacing="6">
+                                          <Image Source="layer.png"
+                                                 WidthRequest="20"
+                                                 HeightRequest="20"
+                                                 VerticalOptions="Center"/>
+                                          <Label Text="Label"
+                                                 FontSize="18"
+                                                 TextColor="#535A65"
+                                                 VerticalOptions="Center"/>
+                                   </HorizontalStackLayout>
+                                   <Grid ColumnDefinitions="*,*"
+                                         ColumnSpacing="10">
+                                          <Button Grid.Column="0"
+                                                  x:Name="Item1Button"
+                                                  Text="Item 1"
+                                                  FontSize="14"
+                                                  BackgroundColor="White"
+                                                  TextColor="#535A65"
+                                                  BorderColor="#E0E0E0"
+                                                  BorderWidth="1"
+                                                  CornerRadius="20"
+                                                  HeightRequest="40"
+                                                  Clicked="OnItem1Clicked"/>
+                                          <Button Grid.Column="1"
+                                                  x:Name="Item2Button"
+                                                  Text="Item 2"
+                                                  FontSize="14"
+                                                  BackgroundColor="White"
+                                                  TextColor="#535A65"
+                                                  BorderColor="#E0E0E0"
+                                                  BorderWidth="1"
+                                                  CornerRadius="20"
+                                                  HeightRequest="40"
+                                                  Clicked="OnItem2Clicked"/>
+                                   </Grid>
+
+                                </VerticalStackLayout>
+                        </Border>
+                
+                </VerticalStackLayout>
+        </ScrollView>
+</ContentPage>

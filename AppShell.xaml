@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiUIKit.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:MauiUIKit.Views"
+    Title="MauiUIKit">
+
+    <!-- ===== FLYOUT HEADER ===== -->
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="20,28,20,20"
+                             Spacing="0"
+                             BackgroundColor="#FFFFFF">
+
+            <!-- Avatar + Name Row -->
+            <HorizontalStackLayout Spacing="16"
+                                   Margin="0,0,0,14">
+
+                <!-- Avatar with rounded corners (like image) -->
+                <Border WidthRequest="64"
+                        HeightRequest="64"
+                        StrokeShape="RoundRectangle 16"
+                        StrokeThickness="0"
+                        BackgroundColor="#F0F0F0"
+                        VerticalOptions="Center">
+                    <Image Source="profile.png"
+                           HeightRequest="30"
+                           WidthRequest="30"/>
+                </Border>
+
+                <!-- Name + Company -->
+                <VerticalStackLayout VerticalOptions="Center"
+                                     Spacing="3">
+
+                    <Label x:Name="NameLabel"
+                           Text="Guest"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#1A1A1A"
+                           CharacterSpacing="-0.2"/>
+
+                    <Label x:Name="CompanyPlantLabel"
+                           Text="—"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#C4501E"/>
+
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <!-- Badge Row: EMP + EDC -->
+            <FlexLayout Wrap="Wrap"
+                        Direction="Row"
+                        JustifyContent="Start"
+                        AlignItems="Start">
+
+                <!-- EMP Badge -->
+                <Border BackgroundColor="#F0F0F0"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="0"
+                        Padding="12,8"
+                        Margin="0,0,10,10">
+                    <HorizontalStackLayout Spacing="6"
+                                           VerticalOptions="Center">
+                        <Label Text="รหัสพนักงาน : "
+                               FontSize="14"
+                               VerticalOptions="Center"/>
+                        <Label x:Name="EmpCodeLabel"
+                               Text="—"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#C4501E"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- EDC Badge -->
+                <Border BackgroundColor="#F0F0F0"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="0"
+                        Padding="12,8"
+                        Margin="0,0,10,10">
+                    <HorizontalStackLayout Spacing="6"
+                                           VerticalOptions="Center">
+                        <Label Text="EDC ID : "
+                               FontSize="14"
+                               VerticalOptions="Center"/>
+                        <Label x:Name="EdcIdLabel"
+                               Text="—"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#C4501E"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+            </FlexLayout>
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <!-- ===== FLYOUT ITEM STYLE ===== -->
+    <Shell.Resources>
+        <Style TargetType="FlyoutItem">
+            <Setter Property="Shell.ItemTemplate">
+                <DataTemplate>
+                    <Grid HeightRequest="52"
+                          Margin="12,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Rounded card background -->
+                        <Border Grid.ColumnSpan="2"
+                                BackgroundColor="#FDF5EF"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="0"/>
+
+                        <!-- Icon -->
+                        <Image Grid.Column="0"
+                               Source="{Binding FlyoutIcon}"
+                               WidthRequest="20"
+                               HeightRequest="20"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               Margin="16,0,0,0"/>
+
+                        <!-- Title -->
+                        <Label Grid.Column="1"
+                               Text="{Binding Title}"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#333333"
+                               VerticalOptions="Center"
+                               Margin="12,0,0,0"/>
+
+                    </Grid>
+                </DataTemplate>
+            </Setter>
+        </Style>
+    </Shell.Resources>
+
+    <!-- ===== MENU ITEMS ===== -->
+    <FlyoutItem Title="หน้าหลัก"
+                Icon="home.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:MainPage}"/>
+    </FlyoutItem>
+
+    <!-- ===== FLYOUT FOOTER ===== -->
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout BackgroundColor="#FFFFFF"
+                             Padding="20,16,20,32"
+                             Spacing="0">
+
+            <BoxView Color="#EEEEEE"
+                     HeightRequest="0.5"
+                     Margin="0,0,0,16"/>
+
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10"
+                  Margin="0,0,0,16">
+
+                <!-- Icon -->
+                <Image Source="dotnet_bot.png"
+                       WidthRequest="60"
+                       HeightRequest="60"
+                       VerticalOptions="Center"
+                       Grid.Column="0"/>
+
+                <!-- Text -->
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="1">
+                    <Label Text="AppId AppName"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#111111"/>
+                    <Label
+                        x:Name="VersionLabel"
+                        Text=""
+                        FontSize="14"
+                        TextColor="#FF727272"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <Grid Margin="0,0,0,12">
+                <Button Text="ออกจากระบบ"
+                        BackgroundColor="#E8622A"
+                        TextColor="White"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        HeightRequest="46"
+                        HorizontalOptions="Fill"
+                        Clicked="OnLogoutClicked"/>
+
+                <Image Source="logout.png"
+                       WidthRequest="18"
+                       HeightRequest="18"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Center"
+                       Margin="16,0,0,0"
+                       InputTransparent="True"/>
+            </Grid>
+
+            <Label Text="Copyright © 2026 CCP. All rights reserved."
+                   FontSize="11"
+                   TextColor="#AAAAAA"
+                   HorizontalOptions="Center"/>
+
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+
+</Shell>

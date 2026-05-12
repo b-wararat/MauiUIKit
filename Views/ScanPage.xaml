@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+     x:Class="MauiUIKit.Views.ScanPage"
+     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+     xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+     NavigationPage.HasNavigationBar="False"
+     BackgroundColor="White"
+     Title="">
+
+     <Grid RowDefinitions="Auto,*,Auto">
+
+          <!-- Header -->
+          <VerticalStackLayout Grid.Row="0"
+                               Padding="28,56,28,0"
+                               Spacing="4">
+               <Label Text="สแกน QR Code"
+                      FontSize="26"
+                      FontAttributes="Bold"
+                      TextColor="Black"
+                      HorizontalOptions="Center"/>
+               <Label Text="วางรหัสให้อยู่ในกรอบ"
+                      FontSize="14"
+                      TextColor="#6B7280"
+                      HorizontalOptions="Center"
+                      Margin="0,2,0,0"/>
+          </VerticalStackLayout>
+
+          <!-- Camera area -->
+          <Grid Grid.Row="1"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Margin="0,32"
+                WidthRequest="300"
+                HeightRequest="300">
+
+               <!-- กล้องมุมโค้ง -->
+               <Border HeightRequest="280"
+                       WidthRequest="280"
+                       x:Name="CameraContainer"
+                       Stroke="Transparent"
+                       StrokeThickness="0"
+                       StrokeShape="RoundRectangle 24"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center">
+                    <zxing:CameraBarcodeReaderView
+                         x:Name="cameraView"
+                         BarcodesDetected="OnBarcodeDetected"
+                         IsDetecting="True"
+                         IsEnabled="True"
+                         IsTorchOn="False"/>
+               </Border>
+
+               <!-- Top-left -->
+               <BoxView Color="#E8622A"
+                         HeightRequest="3"
+                         WidthRequest="40"
+                        HorizontalOptions="Start"
+                         VerticalOptions="Start"
+                         InputTransparent="True"/>
+               <BoxView Color="#E8622A"
+                         HeightRequest="40"
+                         WidthRequest="3"
+                        HorizontalOptions="Start"
+                         VerticalOptions="Start"
+                         InputTransparent="True"/>
+
+               <!-- Top-right -->
+               <BoxView Color="#E8622A"
+                         HeightRequest="3"
+                         WidthRequest="40"
+                        HorizontalOptions="End"
+                         VerticalOptions="Start"
+                         InputTransparent="True"/>
+               <BoxView Color="#E8622A"
+                         HeightRequest="40"
+                         WidthRequest="3"
+                        HorizontalOptions="End"
+                         VerticalOptions="Start"
+                         InputTransparent="True"/>
+
+               <!-- Bottom-left -->
+               <BoxView Color="#E8622A"
+                         HeightRequest="3"
+                         WidthRequest="40"
+                        HorizontalOptions="Start"
+                         VerticalOptions="End"
+                         InputTransparent="True"/>
+               <BoxView Color="#E8622A"
+                         HeightRequest="40"
+                         WidthRequest="3"
+                        HorizontalOptions="Start"
+                         VerticalOptions="End"
+                         InputTransparent="True"/>
+
+               <!-- Bottom-right -->
+               <BoxView Color="#E8622A"
+                         HeightRequest="3"
+                         WidthRequest="40"
+                        HorizontalOptions="End"
+                         VerticalOptions="End"
+                         InputTransparent="True"/>
+               <BoxView Color="#E8622A"
+                         HeightRequest="40"
+                         WidthRequest="3"
+                        HorizontalOptions="End"
+                         VerticalOptions="End"
+                         InputTransparent="True"/>
+
+          </Grid>
+          <!-- Bottom -->
+          <VerticalStackLayout Grid.Row="2"
+                               Spacing="16"
+                               Padding="28,0,28,48">
+
+               <!-- status label -->
+               <Label x:Name="StatusLabel"
+                      Text="พร้อมสแกน..."
+                      FontSize="13"
+                      TextColor="#6B7280"
+                      HorizontalOptions="Center"/>
+
+               <!-- rescan button -->
+               <Border StrokeShape="RoundRectangle 12"
+                       Stroke="Transparent"
+                       HeightRequest="52"
+                       Margin="0,8,0,0">
+                    <Border.Background>
+                         <LinearGradientBrush StartPoint="0,0"
+                                              EndPoint="1,0">
+                              <GradientStop Color="#FFE65C20"
+                                            Offset="0.0"/>
+                              <GradientStop Color="#F5873A"
+                                            Offset="1.0"/>
+                         </LinearGradientBrush>
+                    </Border.Background>
+                    <Button Text="สแกนอีกครั้ง"
+                            BackgroundColor="Transparent"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            Clicked="OnRescanClicked"/>
+               </Border>
+
+          </VerticalStackLayout>
+
+          <!-- Loading overlay -->
+          <Grid x:Name="LoadingOverlay"
+                Grid.RowSpan="3"
+                BackgroundColor="#CC0F1117"
+                IsVisible="False"
+                InputTransparent="False">
+               <VerticalStackLayout VerticalOptions="Center"
+                                    HorizontalOptions="Center"
+                                    Spacing="16">
+                    <ActivityIndicator x:Name="LoadingIndicator"
+                                       IsRunning="True"
+                                       Color="#9CA3AF"
+                                       WidthRequest="48"
+                                       HeightRequest="48"/>
+                    <Label Text="กำลังประมวลผล..."
+                           FontSize="14"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+               </VerticalStackLayout>
+          </Grid>
+
+     </Grid>
+</ContentPage>

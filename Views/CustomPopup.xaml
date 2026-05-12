@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               xmlns:shapes="clr-namespace:Microsoft.Maui.Controls.Shapes;assembly=Microsoft.Maui.Controls"
+               x:Class="MauiUIKit.Views.CustomPopup"
+               WidthRequest="{OnPlatform iOS='360',Default='320'}"
+               Margin="0"
+               Padding="0"
+               CanBeDismissedByTappingOutsideOfPopup="False">
+
+    <VerticalStackLayout Spacing="16" Padding="{OnPlatform iOS='24',Default='22'}" BackgroundColor="White">
+        <!-- Header -->
+        <HorizontalStackLayout Spacing="14">
+            <Border x:Name="IconBorder"
+                    WidthRequest="36"
+                    HeightRequest="36"
+                    StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="24"/>
+                </Border.StrokeShape>
+                <Label x:Name="IconLabel"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </Border>
+
+            <Label x:Name="TitleLabel"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#2C2C2C"
+                   VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <!-- Message -->
+        <Label x:Name="MessageLabel"
+             FontSize="18"
+               TextColor="#4A4A4A"
+               LineBreakMode="WordWrap"/>
+
+        <!-- Buttons -->
+        <HorizontalStackLayout x:Name="ButtonLayout"
+                               Spacing="10"
+                               HorizontalOptions="End"
+                       Margin="0,16,0,0">
+
+            <Button x:Name="SecondaryButton"
+                    BackgroundColor="#E5E5E5"
+                    TextColor="#4A4A4A"
+                    FontSize="16"
+                    Padding="24,12"
+                    CornerRadius="8"
+                    IsVisible="False"
+                    Clicked="OnSecondaryButtonClicked"/>
+
+            <Button x:Name="PrimaryButton"
+                    TextColor="Black"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Padding="24,12"
+                    CornerRadius="8"
+                    Clicked="OnPrimaryButtonClicked"/>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+
+</toolkit:Popup>

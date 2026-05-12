@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiUIKit.Views.PhotoViewerPage"
+             BackgroundColor="#F0000000"
+             Shell.NavBarIsVisible="False">
+    <Grid BackgroundColor="#F0000000">
+
+        <!-- ปุ่มปิด -->
+        <ImageButton Source="close.png"
+                     WidthRequest="50"
+                     HeightRequest="50"
+                     CornerRadius="25"
+                     Padding="10"
+                     HorizontalOptions="End"
+                     VerticalOptions="Start"
+                     Margin="15"
+                     ZIndex="999"
+                     Clicked="OnCloseTapped"/>
+
+        <!-- CarouselView -->
+        <CarouselView x:Name="ImageCarousel"
+                      HorizontalOptions="Fill"
+                      VerticalOptions="Fill"
+                      IndicatorView="ImageIndicator"
+                      Loop="False"
+                      IsSwipeEnabled="True"
+                      PeekAreaInsets="0"
+                      HorizontalScrollBarVisibility="Never">
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <Grid BackgroundColor="Transparent"
+                          HorizontalOptions="Fill"
+                          VerticalOptions="Fill">
+                        <Image Source="{Binding}"
+                               Aspect="AspectFit"
+                               BackgroundColor="Transparent"
+                               WidthRequest="{Binding Source={RelativeSource AncestorType={x:Type CarouselView}}, Path=Width}"
+                               HeightRequest="{Binding Source={RelativeSource AncestorType={x:Type CarouselView}}, Path=Height}"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Fill">
+                            <Image.GestureRecognizers>
+                                <PinchGestureRecognizer PinchUpdated="OnPinchUpdated"/>
+                                <PanGestureRecognizer PanUpdated="OnPanUpdated"/>
+                                <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="OnDoubleTapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Grid>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <!-- Indicator -->
+        <IndicatorView x:Name="ImageIndicator"
+                       HorizontalOptions="Center"
+                       VerticalOptions="End"
+                       IndicatorColor="#60FFFFFF"
+                       SelectedIndicatorColor="White"
+                       IndicatorSize="8"
+                       Margin="0,0,0,30"
+                       ZIndex="2"/>
+    </Grid>
+</ContentPage>

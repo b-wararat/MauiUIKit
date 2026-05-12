@@ -1,0 +1,72 @@
+<!-- Views/ErrorPage.xaml -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:skia="clr-namespace:SkiaSharp.Extended.UI.Controls;assembly=SkiaSharp.Extended.UI"
+             x:Class="MauiUIKit.Views.ErrorPage"
+             Title=""
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="*,Auto"
+          Padding="32,0">
+
+        <VerticalStackLayout Grid.Row="0"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="0">
+
+            <skia:SKLottieView x:Name="LottieView"
+                               HeightRequest="220"
+                               WidthRequest="220"
+                               HorizontalOptions="Center"
+                               RepeatCount="-1"
+                               Margin="0,0,0,8"/>
+
+            <Label x:Name="TitleLabel"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#1A1A2E"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,16,0,0"/>
+
+            <Label x:Name="SubtitleLabel"
+                   FontSize="15"
+                   TextColor="#6B7280"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   LineBreakMode="WordWrap"
+                   Margin="0,10,0,0"/>
+
+        </VerticalStackLayout>
+
+        <!-- Action Button -->
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="12"
+                             Margin="0,0,0,48">
+
+            <Button x:Name="ActionButton"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HeightRequest="52"
+                    CornerRadius="26"
+                    Clicked="OnActionButtonClicked">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#FFE65C20" Offset="0.0"/>
+                        <GradientStop Color="#F5873A" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+
+            <Label x:Name="StatusLabel"
+                   Text=""
+                   FontSize="13"
+                   TextColor="#9CA3AF"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

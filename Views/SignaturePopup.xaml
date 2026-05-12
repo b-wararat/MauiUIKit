@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               x:Class="MauiUIKit.Views.SignaturePopup"
+               WidthRequest="300">
+               
+        <VerticalStackLayout Spacing="10"  BackgroundColor="White">
+
+                <Label Text="เซ็นชื่อยืนยัน"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+                <Label Text="กรุณาเซ็นชื่อในกรอบด้านล่าง"
+                       FontSize="18"
+                       TextColor="#FFA3A3A3"
+                       HorizontalOptions="Center"/>
+
+                <Border Stroke="#FFCACACA"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="0"
+                        BackgroundColor="#FFFCFCFC">
+                        <GraphicsView x:Name="SignatureView"
+                                      HeightRequest="280"
+                                      WidthRequest="280"
+                                      BackgroundColor="#FFFCFCFC"/>
+                </Border>
+
+                <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0"
+                                Text="ล้าง"
+                                BackgroundColor="#FFDBDBDB"
+                                TextColor="Black"
+                                CornerRadius="10"
+                                HeightRequest="{OnPlatform iOS=50}"
+                                Clicked="OnClearClicked"/>
+
+                        <Button Grid.Column="1"
+                                Text="บันทึก"
+                                BackgroundColor="#FF006EFF"
+                                TextColor="White"
+                                CornerRadius="10"
+                                HeightRequest="{OnPlatform iOS=50}"
+                                Clicked="OnConfirmClicked"/>
+                </Grid>
+
+                <Button Text="ปิด"
+                        BackgroundColor="Gray"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="{OnPlatform iOS=50}"
+                        Clicked="OnCancelClicked"/>
+
+        </VerticalStackLayout>
+
+
+</toolkit:Popup>
